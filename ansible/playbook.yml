@@ -1,0 +1,17 @@
+---
+- name: Configuration de l'infrastructure MediTrack
+  hosts: webservers
+  become: yes  # Pour passer en mode administrateur (root) sur le serveur
+
+  roles:
+    - security # 1er : on sécurise
+    - nginx    # 2eme : on installe le serveur web
+    - deploy   # 3eme : on envoie le site---
+- name: Configuration de l'infrastructure MediTrack
+  hosts: webservers
+  become: yes  # Pour passer en mode administrateur (root) sur le serveur
+
+  roles:
+    - security # 1er : on sécurise
+    - nginx    # 2eme : on installe le serveur web
+    - deploy   # 3eme : on envoie le site

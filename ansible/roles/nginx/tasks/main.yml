@@ -1,0 +1,11 @@
+---
+- name: Installer Nginx
+  dnf:
+    name: nginx
+    state: present
+
+- name: Demarrer Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes

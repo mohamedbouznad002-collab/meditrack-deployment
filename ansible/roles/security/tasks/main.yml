@@ -1,0 +1,19 @@
+---
+- name: Installer les outils de securite
+  dnf:
+    name: firewalld
+    state: present
+
+- name: Demarrer le pare-feu
+  service:
+    name: firewalld
+    state: started
+    enabled: yes
+
+- name: Autoriser SSH et HTTP
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: yes
+    state: enabled
+    immediate: yes
+  loop: ['ssh', 'http']

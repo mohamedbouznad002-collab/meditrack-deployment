@@ -1,0 +1,6 @@
+---
+- name: Copier les fichiers HTML vers le serveur
+  ansible.builtin.copy:
+    src: ../../../site/
+    dest: /var/www/html/
+    mode: '0644'
